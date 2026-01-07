@@ -1,0 +1,8 @@
+**/dist
+**/.vscode
+**/node_modules
+**/__snapshots__
+**/package.json
+**/coverage
+**/.github
+**/.git

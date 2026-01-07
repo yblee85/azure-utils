@@ -1,0 +1,22 @@
+{
+	"extends": ["eslint:recommended", "prettier"],
+	"env": {
+		"node": true,
+		"es6": true,
+		"jest": true
+	},
+	"parserOptions": {
+		"sourceType": "script",
+		"ecmaVersion": 2020,
+		"ecmaFeatures": {
+			"impliedStrict": false
+		}
+	},
+	"rules": {
+		"no-var": "error",
+		"prefer-const": "error",
+		"prefer-arrow-callback": "error",
+		"no-prototype-builtins": "warn",
+		"require-atomic-updates": "warn"
+	}
+}

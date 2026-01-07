@@ -1,0 +1,36 @@
+{
+  "name": "azure-utils",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20.13.1",
+    "yarn": ">=1.22.19"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+		"test": "node --experimental-vm-modules ./node_modules/.bin/jest --config=./jest.config.js --forceExit",
+		"prettier:check": "prettier --check '**/*.{js,ts,json}'",
+		"prettier:write": "prettier --write '**/*.{js,ts,json}'"
+  },
+  "author": "Yunbo Lee",
+  "license": "MIT",
+  "description": "Azure utilities for fetching Advisor recommendations",
+  "dependencies": {
+    "@azure/identity": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
