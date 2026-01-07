@@ -1,7 +1,7 @@
 import path from 'path';
 import fs from 'fs';
 import { AzureClient } from '../../lib/azure/AzureClient.js';
-import { CsvRecommendation } from '../../lib/azure/types/types.js';
+import { CsvRecommendation } from '../../lib/types/types.js';
 
 function escapeCsvField(field: string): string {
 	if (field.includes(',') || field.includes('"') || field.includes('\n')) {

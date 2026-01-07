@@ -4,7 +4,6 @@ import {
 	SubscriptionListResult,
 	Recommendation,
 	RecommendationListResult,
-	CsvRecommendation,
 } from './types/types.js';
 
 // Azure REST API base URL
@@ -75,50 +74,4 @@ export class AzureClient {
 
 		return recommendations;
 	}
-
-	// async getAllCostRecommendations(): Promise<CsvRecommendation[]> {
-	// 	const subscriptions = await this.listSubscriptions();
-	// 	const allRecommendations: CsvRecommendation[] = [];
-
-	// 	for (const subscription of subscriptions) {
-	// 		// Only process enabled subscriptions
-	// 		if (subscription.state !== 'Enabled') {
-	// 			console.log(
-	// 				`Skipping subscription "${subscription.displayName}" (${subscription.subscriptionId}) - State: ${subscription.state}`,
-	// 			);
-	// 			continue;
-	// 		}
-
-	// 		console.log(
-	// 			`Fetching cost recommendations for subscription: ${subscription.displayName} (${subscription.subscriptionId})`,
-	// 		);
-
-	// 		try {
-	// 			const recommendations = await this.listCostRecommendations(subscription.subscriptionId);
-	// 			console.log(`  Found ${recommendations.length} cost recommendation(s)`);
-
-	// 			for (const rec of recommendations) {
-	// 				allRecommendations.push({
-	// 					subscriptionId: subscription.subscriptionId,
-	// 					subscriptionName: subscription.displayName,
-	// 					category: rec.properties.category || '',
-	// 					impact: rec.properties.impact || '',
-	// 					impactedResource: rec.properties.impactedValue || '',
-	// 					problem: rec.properties.shortDescription?.problem || '',
-	// 					solution: rec.properties.shortDescription?.solution || '',
-	// 					potentialBenefits: rec.properties.potentialBenefits || '',
-	// 					lastUpdated: rec.properties.lastUpdated || '',
-	// 					learnMoreLink: rec.properties.learnMoreLink || '',
-	// 				});
-	// 			}
-	// 		} catch (error) {
-	// 			console.error(
-	// 				`  Error fetching recommendations for subscription ${subscription.subscriptionId}:`,
-	// 				error instanceof Error ? error.message : error,
-	// 			);
-	// 		}
-	// 	}
-
-	// 	return allRecommendations;
-	// }
 }
